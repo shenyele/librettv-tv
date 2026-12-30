@@ -16,7 +16,10 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Grant execute permission for gradlew
+      - name: Restore gradle wrapper
+        run: bash tools/restore-wrapper.sh
+
+      - name: Grant execute permission
         run: chmod +x gradlew
 
       - name: Build Debug APK
